@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A gorgeous, premium retro-styled Snake Game with 8-bit Web Audio synth sounds and classic, sandbox, or wrap modes.">
+    <title>Neon Snake | Premium Retro Arcade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="arcade-cabinet">
+        <header class="header">
+            <h1>NEON SNAKE</h1>
+            <p>Retro Arcade Experience</p>
+        </header>
+
+        <div class="game-layout">
+            <!-- Sidebar Controls and Stats -->
+            <div class="dashboard">
+                <!-- Score Card -->
+                <div class="card">
+                    <div class="stat-box">
+                        <span class="stat-label">Apples Eaten</span>
+                        <span class="stat-value" id="current-score">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">High Score</span>
+                        <span class="stat-value high-score" id="high-score">0</span>
+                    </div>
+                </div>
+
+                <!-- Settings Card -->
+                <div class="card settings-group">
+                    <div class="setting-item">
+                        <label>Wall Collision</label>
+                        <div class="btn-toggle-group">
+                            <button class="btn-toggle active neon-theme" data-mode="wrap">Wrap</button>
+                            <button class="btn-toggle" data-mode="classic">Classic</button>
+                            <button class="btn-toggle" data-mode="sandbox">Sandbox</button>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <label>Self Collision</label>
+                        <div class="btn-toggle-group">
+                            <button class="btn-toggle active neon-theme" data-collision="on">On</button>
+                            <button class="btn-toggle" data-collision="off">Off</button>
+                            <button style="visibility: hidden; pointer-events: none;" class="btn-toggle"></button>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>Difficulty</label>
+                        <div class="btn-toggle-group">
+                            <button class="btn-toggle" data-difficulty="easy">Easy</button>
+                            <button class="btn-toggle active neon-theme" data-difficulty="medium">Medium</button>
+                            <button class="btn-toggle" data-difficulty="hard">Hard</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>Audio Mode</label>
+                        <div class="btn-toggle-group">
+                            <button class="btn-toggle" data-sound="mute">Mute</button>
+                            <button class="btn-toggle" data-sound="sfx">SFX</button>
+                            <button class="btn-toggle active neon-theme" data-sound="all">All</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instructions Card -->
+                <div class="card instructions-card">
+                    <div class="instruction-row">
+                        <span class="key-badge">W</span>
+                        <span class="key-badge">A</span>
+                        <span class="key-badge">S</span>
+                        <span class="key-badge">D</span>
+                        <span>Move Snake</span>
+                    </div>
+                    <div class="instruction-row">
+                        <span class="key-badge">↑</span>
+                        <span class="key-badge">←</span>
+                        <span class="key-badge">↓</span>
+                        <span class="key-badge">→</span>
+                        <span>Alternative keys</span>
+                    </div>
+                    <div class="instruction-row" style="margin-top: 5px;">
+                        <span>Swipe screen / D-pad on mobile</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Game Screen -->
+            <div class="console-wrapper">
+                <div class="scale-container">
+                    <div class="container" id="game-container">
+                        <!-- Head and Apple -->
+                        <div class="snake" id="snake-head">-.-</div>
+                        <div class="apple" id="apple"></div>
+
+                        <!-- Start Screen Overlay -->
+                        <div class="overlay show" id="start-overlay">
+                            <h2 class="overlay-title">INSERT COIN</h2>
+                            <button class="btn-primary" id="btn-start">Start Game</button>
+                        </div>
+
+                        <!-- Game Over Screen Overlay -->
+                        <div class="overlay" id="game-over-overlay">
+                            <h2 class="overlay-title game-over">GAME OVER</h2>
+                            <div class="overlay-stats">
+                                <div class="overlay-stat">
+                                    <span class="overlay-stat-label">Score</span>
+                                    <span class="overlay-stat-value" id="final-score">0</span>
+                                </div>
+                                <div class="overlay-stat">
+                                    <span class="overlay-stat-label">High Score</span>
+                                    <span class="overlay-stat-value" id="final-high-score">0</span>
+                                </div>
+                            </div>
+                            <button class="btn-primary" id="btn-restart">Play Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Touch Screen Mobile D-Pad -->
+        <div class="mobile-controls">
+            <div class="dpad-row">
+                <button class="dpad-btn" id="dpad-up">▲</button>
+            </div>
+            <div class="dpad-row">
+                <button class="dpad-btn" id="dpad-left">◀</button>
+                <button class="dpad-btn" style="opacity: 0.1; pointer-events: none;"></button>
+                <button class="dpad-btn" id="dpad-right">▶</button>
+            </div>
+            <div class="dpad-row">
+                <button class="dpad-btn" id="dpad-down">▼</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

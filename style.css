@@ -1,0 +1,511 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Press+Start+2P&display=swap');
+
+:root {
+    --bg-dark: #020617;
+    --bg-card: rgba(15, 23, 42, 0.7);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --neon-green: #00ffb3;
+    --neon-green-glow: rgba(0, 255, 179, 0.4);
+    --neon-pink: #ff007f;
+    --neon-pink-glow: rgba(255, 0, 127, 0.4);
+    --neon-blue: #38bdf8;
+    --neon-blue-glow: rgba(56, 189, 248, 0.4);
+    --apple-color: #ef4444;
+    --apple-glow: rgba(239, 68, 68, 0.6);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --grid-line: rgba(255, 255, 255, 0.03);
+    --scale: 1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    user-select: none;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(255, 0, 127, 0.08) 0px, transparent 50%);
+}
+
+/* Outer layout wrapper */
+.arcade-cabinet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    width: 100%;
+    max-width: 1300px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 32px;
+    color: #fff;
+    text-shadow: 
+        0 0 10px var(--neon-green-glow),
+        0 0 20px var(--neon-green-glow);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #fff 0%, var(--neon-green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* Play Area Layout */
+.game-layout {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+}
+
+/* Dashboard / Sidebar */
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 280px;
+}
+
+.card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Stat Display */
+.stat-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-box:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+}
+
+.stat-value {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 18px;
+    color: var(--neon-green);
+    text-shadow: 0 0 8px var(--neon-green-glow);
+}
+
+.stat-value.high-score {
+    color: var(--neon-pink);
+    text-shadow: 0 0 8px var(--neon-pink-glow);
+}
+
+/* Settings Form elements */
+.settings-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.setting-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.setting-item label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+/* Modern Select & Toggle Buttons */
+.btn-toggle-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    padding: 3px;
+}
+
+.btn-toggle {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-secondary);
+    padding: 8px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-toggle.active {
+    background: var(--text-primary);
+    color: var(--bg-dark);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-toggle.active.neon-theme {
+    background: var(--neon-green);
+    color: var(--bg-dark);
+    box-shadow: 0 0 10px var(--neon-green-glow);
+}
+
+.btn-toggle.active.pink-theme {
+    background: var(--neon-pink);
+    color: #fff;
+    box-shadow: 0 0 10px var(--neon-pink-glow);
+}
+
+/* Game Console Main Display */
+.console-wrapper {
+    position: relative;
+    border-radius: 20px;
+    padding: 8px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+    border: 1px solid var(--border-glass);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* Scaling Container for responsiveness */
+.scale-container {
+    width: 1005px;
+    height: 510px;
+    transform: scale(var(--scale));
+    transform-origin: center center;
+    transition: transform 0.1s ease-out;
+}
+
+/* The actual playing field */
+.container {
+    position: relative;
+    background-color: #0b1329;
+    height: 100%;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--border-glass);
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
+    /* Grid background */
+    background-image: 
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 15px 15px;
+}
+
+/* Neon overlay for active game state */
+.container.active-game {
+    border-color: var(--neon-green);
+    box-shadow: 
+        inset 0 0 30px rgba(0, 255, 179, 0.05),
+        0 0 20px var(--neon-green-glow);
+}
+
+/* Snake head and parts */
+.snake {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 30%;
+    background-color: var(--neon-green);
+    box-shadow: 0 0 10px var(--neon-green);
+    z-index: 22;
+    transition: top 0.08s linear, left 0.08s linear;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--bg-dark);
+    font-size: 8px;
+    font-weight: 800;
+}
+
+.snakePart {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 30%;
+    z-index: 20;
+    transition: top 0.08s linear, left 0.08s linear;
+    box-shadow: 0 0 4px rgba(0, 255, 179, 0.2);
+}
+
+/* Alternating body part colors */
+.snakePart:nth-child(odd) {
+    background: #02946c;
+}
+.snakePart:nth-child(even) {
+    background: #05c28e;
+}
+
+/* Apple */
+.apple {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: var(--apple-color);
+    box-shadow: 0 0 12px var(--apple-glow);
+    z-index: 10;
+    animation: applePulse 1.2s infinite alternate ease-in-out;
+}
+
+@keyframes applePulse {
+    0% {
+        transform: scale(0.9);
+        box-shadow: 0 0 8px var(--apple-glow);
+    }
+    100% {
+        transform: scale(1.1);
+        box-shadow: 0 0 16px var(--apple-glow);
+    }
+}
+
+/* Modals & Overlays */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.overlay-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+
+.overlay-title.game-over {
+    color: var(--neon-pink);
+    text-shadow: 0 0 15px var(--neon-pink-glow);
+    animation: textFlicker 2s infinite alternate;
+}
+
+@keyframes textFlicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        text-shadow: 0 0 15px var(--neon-pink-glow);
+    }
+    20%, 24%, 55% {
+        text-shadow: none;
+    }
+}
+
+.overlay-stats {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.overlay-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.overlay-stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+.overlay-stat-value {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 20px;
+    color: #fff;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--neon-green) 0%, #00b386 100%);
+    color: var(--bg-dark);
+    border: none;
+    outline: none;
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 15px var(--neon-green-glow);
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px var(--neon-green);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+/* Control Instructions */
+.instructions-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.instruction-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.key-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Virtual Controller (D-pad) for mobile screens */
+.mobile-controls {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.dpad-row {
+    display: flex;
+    gap: 8px;
+}
+
+.dpad-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: all 0.1s ease;
+    backdrop-filter: blur(10px);
+}
+
+.dpad-btn:active {
+    background: var(--neon-green);
+    color: var(--bg-dark);
+    box-shadow: 0 0 15px var(--neon-green-glow);
+    transform: scale(0.95);
+}
+
+/* Responsive Scaling details */
+@media (max-width: 1300px) {
+    .arcade-cabinet {
+        max-width: 1100px;
+    }
+}
+
+@media (max-width: 1050px) {
+    .game-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .dashboard {
+        flex-direction: row;
+        width: 100%;
+        max-width: 1005px;
+    }
+    
+    .card {
+        flex: 1;
+    }
+    
+    .instructions-card {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard {
+        flex-direction: column;
+        width: 100%;
+    }
+    .mobile-controls {
+        display: flex;
+    }
+}
